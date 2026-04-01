@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Game</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+     <div class="game-container" >
+        <h1>Number Guessing Game🎯</h1>
+        <p>Enter a number btween 1 and 100</p>
+        <p>Guess the number</p>
+        <p>You have only 5 attempts!</p>
+        <input type="number" id="guessInput"placeholder="Your guess"><br><br>
+        <button onclick="checkGuess()">Guess</button>
+        <button onclick="resetGame()">Reset</button>
+        <div class="message" id="message"></div>
+        <div class="attempts" id="attempts"></div>
+        <div class="score" id="score"></div>
+    </div>
+    <script>
+   let randomNumber = Math.floor(Math.random() * 100) + 1;
+   let attempts = 0;      
+   let maxAttempts = 5;
+   let gameOver = false;
+   let score=0;
+
+   function checkGuess() {
+    if (gameOver) return;
+
+    const userGuess = Number(document.getElementById('guessInput').value);
+    const message = document.getElementById('message');
+    const attemptsText = document.getElementById('attempts');
+    const scoreText = document.getElementById('score');
+
+    if (!userGuess) {
+      message.textContent = "Enter a valid number!";
+      return;
+    }
+
+    attempts++;
+
+    if (userGuess === randomNumber) {
+      score = (maxAttempts - attempts + 1) * 10;
+      message.textContent = "🎉 Correct! You won!";
+      scoreText.textContent = "Score: " + score;
+      gameOver = true;
+    } else if (attempts >= maxAttempts) {
+      message.textContent = "❌ Game Over! Number was " + randomNumber;
+      scoreText.textContent = "Score: 0";
+      gameOver = true;
+    } else if (userGuess > randomNumber) {
+      message.textContent = "Too high!";
+    } else {
+      message.textContent = "Too low!";
+    }
+
+    attemptsText.textContent = "Attempts: " + attempts + " / " + maxAttempts;
+  }
+
+  function resetGame() {
+    randomNumber = Math.floor(Math.random() * 100) + 1;
+    attempts = 0;
+    gameOver = false;
+    score = 0;
+    document.getElementById('message').textContent = "";
+    document.getElementById('attempts').textContent = "";
+    document.getElementById('score').textContent = "";
+    document.getElementById('guessInput').value = "";
+  }
+</script>
+
+      
+        
+
+    </body>
+</html>
